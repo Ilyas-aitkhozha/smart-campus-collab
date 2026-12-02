@@ -1,6 +1,7 @@
 // Issue #2 - regression test for the 121-minute validation message (Issue #1).
 import { describe, it, expect } from 'vitest';
 import { checkSlot } from '../src/slotChecker.js';
+import { SLOT_MESSAGES } from '../src/slotMessages.js';
 import { DAY, NOW_ISO, ROOM, createBookings } from '../src/fixtures.js';
 
 const ctx = (bookings = createBookings()) => ({ room: ROOM, bookings, day: DAY, nowIso: NOW_ISO });
@@ -8,16 +9,12 @@ const run = (start, duration, bookings) =>
   checkSlot({ startText: start, durationText: duration, blocked: false }, ctx(bookings));
 
 describe('Issue #2 - 121-minute request gives clear feedback', () => {
-  it('121 minutes is unavailable with reason DURATION_TOO_LONG', () => {
+  // The reason code for 121 minutes is already covered by T5 in slot.test.js; this file guards the user-facing text.
+  it('the 121-minute message comes from the catalog and tells the user the allowed range', () => {
     const r = run('12:00', '121');
     expect(r.available).toBe(false);
-    expect(r.reasonCode).toBe('DURATION_TOO_LONG');
-  });
-
-  it('the message states the 120-minute limit and tells the user what to enter', () => {
-    const { message } = run('12:00', '121');
-    expect(message).toMatch(/120/);
-    expect(message).toMatch(/1 to 120/);
+    expect(r.message).toBe(SLOT_MESSAGES.DURATION_TOO_LONG);
+    expect(r.message).toMatch(/1\s*(to|-|–)\s*120/);
   });
 
   it('exactly 120 minutes is still allowed and 0 minutes is still rejected (boundaries unchanged)', () => {
