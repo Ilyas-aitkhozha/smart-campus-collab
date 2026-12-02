@@ -8,7 +8,7 @@ export const SLOT_MESSAGES = {
   INVALID_START_TIME: 'Enter a valid start time (HH:MM).',
   INVALID_DURATION: 'Enter the duration as a whole number of minutes.',
   DURATION_TOO_SHORT: 'Duration must be greater than 0 minutes.',
-  DURATION_TOO_LONG: 'Duration can be at most 120 minutes.',
+  DURATION_TOO_LONG: 'Duration is too long: a booking can last at most 120 minutes. Enter a duration from 1 to 120 minutes.',
   IN_THE_PAST: 'This start time is not in the future. Choose a later start time.',
   INVALID_BOOKING_DATA: 'Unavailable: booking data is invalid, so availability cannot be confirmed.',
 };
