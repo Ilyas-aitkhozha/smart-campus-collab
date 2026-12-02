@@ -1,5 +1,6 @@
 // Assignment #06 - user-facing texts for every reason code.
-// The same texts are used in the Appsmith (low-code) version, so both apps show identical feedback.
+// The texts match the Appsmith (low-code) version, except DURATION_TOO_LONG: it was reworded in Issue #1,
+// so the Appsmith text must be synced in a follow-up issue.
 
 export const SLOT_MESSAGES = {
   OK: 'Available: the room is free for this time slot.',
